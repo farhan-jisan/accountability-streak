@@ -1,0 +1,387 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.row.between {
+  justify-content: space-between;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field > span,
+legend {
+  font-weight: 600;
+}
+
+.full {
+  width: 100%;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.check .meta {
+  margin-left: 8px;
+}
+
+.weekdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.weekdays label {
+  position: relative;
+}
+
+.weekdays input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.weekdays span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 6px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+}
+
+.weekdays input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+
+.weekdays input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Ruled lines */
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lines > li {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.lines > li:last-child {
+  border-bottom: 0;
+}
+
+.sheet-paper {
+  background: var(--sheet);
+  border-block: 1px solid var(--rule);
+  padding-inline: 12px;
+}
+
+.lines .meta {
+  margin-left: 8px;
+}
+
+.lines p .meta,
+.lines p.meta {
+  margin-left: 0;
+}
+
+/* Tasks */
+.lines > li.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding-block: 2px;
+}
+
+.tick {
+  flex: none;
+  width: 44px;
+  padding: 10px;
+  border: 0;
+  margin-left: -10px;
+}
+
+.tick:disabled {
+  opacity: 0.7;
+}
+
+.tick svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  fill: none;
+}
+
+.tick rect {
+  stroke: var(--muted);
+  stroke-width: 1.8;
+}
+
+.tick path {
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tick.fresh path {
+  stroke-dasharray: 1;
+  animation: draw 180ms ease-out;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+button.task-text {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  text-align: left;
+  font-weight: 500;
+}
+
+.done-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.marker {
+  background: var(--hl);
+  color: var(--hl-ink);
+  padding: 0 0.25em;
+  border-radius: 2px 5px 3px 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Day strip */
+.strip figcaption {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.strip ol {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.strip li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 44px;
+  line-height: 1.3;
+}
+
+.strip .bar {
+  width: 60%;
+  margin-bottom: 4px;
+  border-bottom: 2px solid var(--rule);
+  background: var(--muted);
+  box-sizing: content-box;
+}
+
+.strip li.now {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.strip li.now .bar {
+  background: var(--ink);
+}
+
+.strip li.exam {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.strip li.exam .bar {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.strip li.exam .date {
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  min-width: 1.7em;
+  text-align: center;
+}
+
+/* People */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats .red {
+  color: var(--red);
+}
+
+button.person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.person .more {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.streak {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.link-text {
+  color: var(--muted);
+  user-select: all;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  background: var(--sheet);
+  border: 1px solid var(--ink);
+}
+
+.toast {
+  position: fixed;
+  z-index: 3;
+  left: 12px;
+  right: 12px;
+  bottom: calc(68px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 616px;
+  margin: 0 auto;
+  padding: 6px 12px;
+  background: var(--sheet);
+  border: 2px solid var(--red);
+  border-radius: 6px;
+}
+
+/* Bottom sheet: the only shadow in the app */
+.sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 -6px 30px rgb(0 0 0 / 0.3);
+  overscroll-behavior: contain;
+}
+
+.sheet::backdrop {
+  background: rgb(10 16 40 / 0.55);
+}
+
+.sheet[open] {
+  animation: rise 220ms ease-out;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open],
+  .tick.fresh path {
+    animation: none;
+  }
+}
+
+.lines .row {
+  margin-top: 8px;
+}

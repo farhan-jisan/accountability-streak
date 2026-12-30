@@ -1,0 +1,114 @@
+.page,
+.solo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  padding: calc(20px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    calc(88px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.solo {
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+p.solo {
+  justify-content: center;
+  text-align: center;
+}
+
+.page {
+  margin: 0 auto;
+}
+
+section,
+.columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.columns,
+.columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.tabs {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--sheet);
+  border-top: 1px solid var(--rule);
+}
+
+.tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border-top: 3px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tabs a.active {
+  color: var(--ink);
+  border-top-color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+    border-top: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .tabs a {
+    justify-content: flex-start;
+    min-height: 48px;
+    padding-left: 20px;
+    border-top: 0;
+    border-left: 3px solid transparent;
+  }
+
+  .tabs a.active {
+    border-left-color: var(--ink);
+  }
+
+  .page {
+    width: 100%;
+    padding-inline: 32px;
+    padding-bottom: 48px;
+  }
+
+  .page.wide {
+    max-width: 1040px;
+  }
+
+  .wide .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 640px) minmax(240px, 1fr);
+    align-items: start;
+    gap: 32px;
+  }
+}
